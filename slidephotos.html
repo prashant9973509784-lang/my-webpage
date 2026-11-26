@@ -1,0 +1,3058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashant Sir Logic System</title>
+
+  
+<style>
+
+  /* =========================================================
+     UNIVERSAL SELECTOR
+     =========================================================
+     * ka matlab hai:
+     page ke saare HTML elements par ye CSS apply hogi.
+     ========================================================= */
+
+  * {
+
+    /* margin:
+       Element ke bahar ki default spacing hoti hai.
+
+       0 ka matlab:
+       Sabhi elements ka default outer space remove kar diya gaya.
+    */
+    margin: 0;
+
+
+    /* padding:
+       Element ke andar ki spacing hoti hai.
+
+       0 ka matlab:
+       Browser ki default inner spacing remove kar di gayi.
+    */
+    padding: 0;
+
+
+    /* box-sizing:
+       Element ki final width aur height calculate karne ka rule.
+
+       border-box ka matlab:
+       width/height ke andar hi padding aur border include honge.
+
+       Example:
+       width: 200px;
+       padding: 20px;
+
+       border-box ke saath final width = 200px hi rahegi.
+    */
+    box-sizing: border-box;
+  }
+
+
+  /* =========================================================
+     BODY
+     =========================================================
+     body complete visible webpage ko represent karta hai.
+     ========================================================= */
+
+  body {
+
+    /* font-family:
+       Website par use hone wali fonts define karta hai.
+
+       Arial:
+       Sabse pehle Arial use hogi.
+
+       Helvetica:
+       Agar Arial available nahi hai to Helvetica use hogi.
+
+       sans-serif:
+       Agar dono available nahi hain to browser koi
+       sans-serif font use karega.
+    */
+    font-family: Arial, Helvetica, sans-serif;
+
+
+    /* background:
+       Complete page ka background color.
+
+       #000 = hexadecimal black color.
+       Equivalent:
+       #000000
+    */
+    background: #000;
+
+
+    /* overflow:
+       Agar content screen ke size se bahar chala jaye to
+       browser kya karega.
+
+       hidden:
+       Extra content ko hide kar dega.
+       Scrollbar nahi dikhega.
+
+       Full-screen slider me useful hai.
+    */
+    overflow: hidden;
+  }
+
+
+  /* =========================================================
+     SLIDER MAIN CONTAINER
+     =========================================================
+     .slider class complete slideshow ko contain karti hai.
+     ========================================================= */
+
+  .slider {
+
+    /* width:
+       Slider ki width.
+
+       100vw:
+       100 viewport width.
+
+       Matlab:
+       slider browser screen ki complete width lega.
+    */
+    width: 100vw;
+
+
+    /* height:
+       Slider ki height.
+
+       100vh:
+       100 viewport height.
+
+       Matlab:
+       slider complete browser screen ki height lega.
+    */
+    height: 100vh;
+
+
+    /* position: relative;
+       Is element ko positioning reference banata hai.
+
+       Iske andar jo child elements:
+       position: absolute;
+
+       use karenge, wo slider ke relative position honge.
+    */
+    position: relative;
+
+
+    /* overflow: hidden;
+       Slider ke bahar move hone wale slides ko hide karta hai.
+
+       Slide animation ke dauran slides screen ke bahar jaate hain,
+       isliye hidden important hai.
+    */
+    overflow: hidden;
+
+
+    /* background:
+       Slider ke peeche black background.
+       Image load hone me delay aaye tab bhi black screen dikhegi.
+    */
+    background: #000;
+  }
+
+
+  /* =========================================================
+     SLIDES
+     =========================================================
+     .slide har individual slide ko represent karta hai.
+     ========================================================= */
+
+  .slide {
+
+    /* position: absolute;
+       Har slide ko normal document flow se bahar nikal deta hai.
+
+       Isse sabhi slides ek hi jagah overlap kar sakti hain.
+    */
+    position: absolute;
+
+
+    /* inset:
+       Ye shorthand property hai:
+
+       top: 0;
+       right: 0;
+       bottom: 0;
+       left: 0;
+
+       inset: 0 ka matlab:
+       slide parent container ke chaaro edges ko touch karega.
+    */
+    inset: 0;
+
+
+    /* transform:
+       Element ko visually move/rotate/scale karta hai.
+
+       translateX(-100%):
+       Slide ko apni complete width jitna left side move karta hai.
+
+       Initial state me slide screen ke left side chhupa rahega.
+    */
+    transform: translateX(-100%);
+
+
+    /* transition:
+       CSS property changes ko smooth animation me convert karta hai.
+
+       transform:
+       Sirf transform property animate hogi.
+
+       1.2s:
+       Animation 1.2 seconds chalegi.
+
+       cubic-bezier(.77, 0, .18, 1):
+       Custom animation speed curve.
+
+       Isse animation simple linear movement ki jagah
+       cinematic smooth movement deti hai.
+    */
+    transition: transform 1.2s cubic-bezier(.77, 0, .18, 1);
+
+
+    /* z-index:
+       Overlapping elements me kaunsa element upar dikhega.
+
+       Higher number = upar.
+
+       Normal slide ko layer 1 di gayi hai.
+    */
+    z-index: 1;
+  }
+
+
+  /* =========================================================
+     ACTIVE SLIDE
+     =========================================================
+     Jab kisi slide ke saath "active" class add hoti hai:
+
+     class="slide active"
+
+     tab ye rules apply honge.
+     ========================================================= */
+
+  .slide.active {
+
+    /* translateX(0):
+       Slide apni normal position par aa jayega.
+
+       Matlab:
+       screen ke center me visible hoga.
+    */
+    transform: translateX(0);
+
+
+    /* z-index: 3;
+       Active slide sabse upar dikhega.
+    */
+    z-index: 3;
+  }
+
+
+  /* =========================================================
+     EXITING SLIDE
+     =========================================================
+     Jab slide ko class="slide exit" diya jata hai,
+     to wo right side se bahar chali jayegi.
+     ========================================================= */
+
+  .slide.exit {
+
+    /* translateX(100%):
+       Slide ko apni complete width jitna right side move karta hai.
+    */
+    transform: translateX(100%);
+
+
+    /* z-index: 2:
+       Exit slide normal slide se upar,
+       lekin active slide se neeche hogi.
+    */
+    z-index: 2;
+  }
+
+
+  /* =========================================================
+     SLIDE IMAGE
+     ========================================================= */
+
+  .slide img {
+
+    /* width: 100%;
+       Image slide ki complete width cover karegi.
+    */
+    width: 100%;
+
+
+    /* height: 100%;
+       Image slide ki complete height cover karegi.
+    */
+    height: 100%;
+
+
+    /* object-fit:
+       Image container ke andar kis tarah fit hogi.
+
+       cover:
+       Image apna aspect ratio maintain karegi
+       aur complete container fill karegi.
+
+       Zarurat padne par image crop ho sakti hai.
+    */
+    object-fit: cover;
+
+
+    /* scale(1.05):
+       Image ko normal size se 5% bada karta hai.
+
+       1 = 100%
+       1.05 = 105%
+    */
+    transform: scale(1.05);
+
+
+    /* transition:
+       transform change ko 6 seconds me smoothly animate karta hai.
+
+       ease:
+       Start aur end slightly slow,
+       middle me faster movement.
+    */
+    transition: transform 6s ease;
+  }
+
+
+  /* =========================================================
+     ACTIVE SLIDE IMAGE ZOOM
+     ========================================================= */
+
+  .slide.active img {
+
+    /* scale(1.15):
+       Active image ko 115% size tak zoom karta hai.
+
+       Isse slow cinematic zoom effect milta hai.
+       Is effect ko often Ken Burns style effect kaha jata hai.
+    */
+    transform: scale(1.15);
+  }
+
+
+  /* =========================================================
+     DARK OVERLAY
+     =========================================================
+     ::after pseudo-element actual HTML likhe bina
+     slide ke upar ek extra visual layer create karta hai.
+     ========================================================= */
+
+  .slide::after {
+
+    /* content:
+       ::before aur ::after ke liye required property.
+
+       "" ka matlab:
+       koi text nahi, sirf empty visual element.
+    */
+    content: "";
+
+
+    /* absolute:
+       Overlay slide ke relative position hoga.
+    */
+    position: absolute;
+
+
+    /* inset: 0:
+       Overlay complete slide ko cover karega.
+    */
+    inset: 0;
+
+
+    /* background:
+       Linear gradient overlay.
+
+       90deg:
+       Gradient left se right direction me chalega.
+
+       rgba():
+       Red, Green, Blue, Alpha.
+
+       Alpha transparency define karta hai.
+    */
+    background:
+      linear-gradient(
+
+        /* 90deg:
+           Left se right gradient direction.
+        */
+        90deg,
+
+        /* rgba(0,0,0,0.70)
+           Black color with 70% opacity.
+
+           Left side ko dark banata hai,
+           jahan caption text placed hai.
+        */
+        rgba(0,0,0,0.70),
+
+        /* rgba(0,0,0,0.25)
+           Middle area me 25% black transparency.
+        */
+        rgba(0,0,0,0.25),
+
+        /* rgba(0,0,0,0.45)
+           Right side par 45% dark overlay.
+        */
+        rgba(0,0,0,0.45)
+      );
+  }
+
+
+  /* =========================================================
+     TOP BRAND / LOGO / TITLE
+     ========================================================= */
+
+  .brand {
+
+    /* position: absolute;
+       Brand slider ke andar fixed visual position par rahega.
+    */
+    position: absolute;
+
+
+    /* top: 35px;
+       Brand screen ke top edge se 35px neeche rahega.
+    */
+    top: 35px;
+
+
+    /* left: 50%;
+       Brand ka left edge parent ke 50% point par set hota hai.
+    */
+    left: 50%;
+
+
+    /* translateX(-50%):
+       Element ko apni width ka 50% left shift karta hai.
+
+       left: 50% + translateX(-50%)
+       together element ko perfectly center karte hain.
+    */
+    transform: translateX(-50%);
+
+
+    /* z-index: 20;
+       Brand slides ke upar visible rahega.
+    */
+    z-index: 20;
+
+
+    /* width: 90%;
+       Brand container screen ki 90% width use karega.
+    */
+    width: 90%;
+
+
+    /* text-align: center;
+       Text horizontally center hoga.
+    */
+    text-align: center;
+  }
+
+
+  /* =========================================================
+     MAIN BRAND HEADING
+     ========================================================= */
+
+  .brand h1 {
+
+    /* color: #fff;
+       Text pure white.
+
+       #fff = #ffffff
+    */
+    color: #fff;
+
+
+    /* font-size:
+       clamp(minimum, preferred, maximum)
+
+       35px:
+       Minimum heading size.
+
+       5vw:
+       Responsive preferred size.
+       Viewport width ka 5%.
+
+       85px:
+       Maximum heading size.
+
+       Result:
+       Heading automatically screen ke according resize hoti hai.
+    */
+    font-size: clamp(35px, 5vw, 85px);
+
+
+    /* font-weight: 900;
+       Extremely bold font weight.
+    */
+    font-weight: 900;
+
+
+    /* letter-spacing: 5px;
+       Har letter ke beech 5px extra distance.
+    */
+    letter-spacing: 5px;
+
+
+    /* text-transform: uppercase;
+       Text ko uppercase letters me display karta hai.
+
+       Example:
+       Luxury Hotel
+       becomes
+       LUXURY HOTEL
+    */
+    text-transform: uppercase;
+
+
+    /* text-shadow:
+       Text ke around shadows create karta hai.
+
+       Multiple shadows comma se separate kiye gaye hain.
+    */
+    text-shadow:
+
+      /* First shadow:
+         horizontal offset = 0
+         vertical offset = 3px
+         blur = 8px
+         black with 80% opacity
+
+         Text ko dark background shadow deta hai.
+      */
+      0 3px 8px rgba(0,0,0,0.8),
+
+      /* Second shadow:
+         horizontal = 0
+         vertical = 0
+         blur = 20px
+
+         White glow with 25% opacity.
+      */
+      0 0 20px rgba(255,255,255,0.25);
+  }
+
+
+  /* =========================================================
+     BRAND H1 SPAN
+     =========================================================
+     Agar HTML kuch aisa ho:
+
+     <h1>
+       Main Title
+       <span>Subtitle</span>
+     </h1>
+
+     to span ke liye ye CSS apply hogi.
+     ========================================================= */
+
+  .brand h1 span {
+
+    /* display: block;
+       Span normally inline element hota hai.
+
+       block banane par ye new line par aayega.
+    */
+    display: block;
+
+
+    /* font-size: 0.55em;
+       Parent h1 font size ka 55%.
+
+       em parent/current font size par depend karta hai.
+    */
+    font-size: 0.55em;
+
+
+    /* margin-top: 8px;
+       Main title aur subtitle ke beech 8px gap.
+    */
+    margin-top: 8px;
+
+
+    /* letter-spacing: 12px;
+       Subtitle ke letters ke beech bada spacing.
+    */
+    letter-spacing: 12px;
+  }
+
+
+  /* =========================================================
+     CAPTION CONTAINER
+     ========================================================= */
+
+  .caption {
+
+    /* absolute:
+       Caption slider ke andar exact position par place hogi.
+    */
+    position: absolute;
+
+
+    /* left: 8%;
+       Caption left edge se 8% distance par hogi.
+    */
+    left: 8%;
+
+
+    /* bottom: 17%;
+       Caption screen ke bottom se 17% upar hogi.
+    */
+    bottom: 17%;
+
+
+    /* z-index: 10;
+       Caption overlay aur images ke upar visible hogi.
+    */
+    z-index: 10;
+
+
+    /* color: white;
+       Caption ka default text white.
+    */
+    color: white;
+
+
+    /* max-width: 750px;
+       Caption 750px se zyada wide nahi hogi.
+       Long text readable rahega.
+    */
+    max-width: 750px;
+  }
+
+
+  /* =========================================================
+     SLIDE NUMBER
+     ========================================================= */
+
+  .caption .number {
+
+    /* font-size: 18px;
+       Number text ka size.
+    */
+    font-size: 18px;
+
+
+    /* letter-spacing: 4px;
+       Characters ke beech spacing.
+    */
+    letter-spacing: 4px;
+
+
+    /* margin-bottom: 12px;
+       Number aur heading ke beech 12px gap.
+    */
+    margin-bottom: 12px;
+
+
+    /* opacity: 0.85;
+       85% visible.
+       Slightly transparent look.
+    */
+    opacity: 0.85;
+  }
+
+
+  /* =========================================================
+     CAPTION HEADING
+     ========================================================= */
+
+  .caption h2 {
+
+    /* Responsive font size.
+
+       minimum = 40px
+       preferred = 6vw
+       maximum = 90px
+    */
+    font-size: clamp(40px, 6vw, 90px);
+
+
+    /* line-height: 1;
+       Line height font size ke equal.
+
+       Large heading ko compact appearance deta hai.
+    */
+    line-height: 1;
+
+
+    /* margin-bottom: 18px;
+       Heading aur paragraph ke beech gap.
+    */
+    margin-bottom: 18px;
+
+
+    /* text-shadow:
+       Heading ko image ke upar readable banata hai.
+
+       x = 0
+       y = 4px
+       blur = 15px
+       black = 70% opacity
+    */
+    text-shadow: 0 4px 15px rgba(0,0,0,0.7);
+  }
+
+
+  /* =========================================================
+     CAPTION PARAGRAPH
+     ========================================================= */
+
+  .caption p {
+
+    /* Responsive font:
+       minimum = 16px
+       preferred = 1.5vw
+       maximum = 24px
+    */
+    font-size: clamp(16px, 1.5vw, 24px);
+
+
+    /* line-height: 1.6;
+       Lines ke beech 1.6 times font size spacing.
+       Paragraph readability improve hoti hai.
+    */
+    line-height: 1.6;
+
+
+    /* max-width:
+       Paragraph 620px se zyada wide nahi hoga.
+    */
+    max-width: 620px;
+
+
+    /* opacity: 0.95;
+       Text 95% visible hoga.
+    */
+    opacity: 0.95;
+  }
+
+
+  /* =========================================================
+     CAPTION INITIAL ANIMATION STATE
+     ========================================================= */
+
+  .slide .caption {
+
+    /* opacity: 0;
+       Caption initially invisible.
+    */
+    opacity: 0;
+
+
+    /* translateY(50px):
+       Caption apni original position se 50px neeche rahegi.
+    */
+    transform: translateY(50px);
+
+
+    /* transition: all 1s ease 0.5s;
+
+       all:
+       Sab changing properties animate hongi.
+
+       1s:
+       Animation duration.
+
+       ease:
+       Smooth acceleration/deceleration.
+
+       0.5s:
+       Half-second delay ke baad animation start hogi.
+    */
+    transition: all 1s ease 0.5s;
+  }
+
+
+  /* =========================================================
+     ACTIVE CAPTION
+     ========================================================= */
+
+  .slide.active .caption {
+
+    /* opacity: 1;
+       Caption fully visible.
+    */
+    opacity: 1;
+
+
+    /* translateY(0):
+       Caption apni original position par aa jayegi.
+    */
+    transform: translateY(0);
+  }
+
+
+  /* =========================================================
+     NAVIGATION BUTTONS
+     =========================================================
+     Previous aur Next dono buttons ki common styling.
+     ========================================================= */
+
+  .nav-btn {
+
+    /* absolute:
+       Button slider ke andar manually place hoga.
+    */
+    position: absolute;
+
+
+    /* top: 50%;
+       Button ka top point screen ki half height par.
+    */
+    top: 50%;
+
+
+    /* translateY(-50%):
+       Button ko apni height ka half upar shift karta hai.
+
+       Result:
+       Exact vertical center.
+    */
+    transform: translateY(-50%);
+
+
+    /* z-index: 30;
+       Navigation buttons sab slides ke upar.
+    */
+    z-index: 30;
+
+
+    /* Button width */
+    width: 60px;
+
+
+    /* Button height */
+    height: 60px;
+
+
+    /* border-radius: 50%;
+       Square button ko circular bana deta hai.
+    */
+    border-radius: 50%;
+
+
+    /* border:
+       thickness = 1px
+       style = solid
+       color = white with 40% opacity
+    */
+    border: 1px solid rgba(255,255,255,0.4);
+
+
+    /* background:
+       Black with 35% opacity.
+
+       Isse semi-transparent button milta hai.
+    */
+    background: rgba(0,0,0,0.35);
+
+
+    /* Button text/icon white */
+    color: white;
+
+
+    /* Arrow/icon font size */
+    font-size: 32px;
+
+
+    /* cursor: pointer;
+       Mouse hover par hand cursor show karega.
+    */
+    cursor: pointer;
+
+
+    /* backdrop-filter:
+       Button ke peeche ka background blur karta hai.
+
+       blur(8px):
+       8px blur effect.
+
+       Glassmorphism appearance deta hai.
+    */
+    backdrop-filter: blur(8px);
+
+
+    /* transition:
+       Hover changes 0.3 second me smoothly animate honge.
+    */
+    transition: 0.3s;
+  }
+
+
+  /* =========================================================
+     NAVIGATION BUTTON HOVER
+     ========================================================= */
+
+  .nav-btn:hover {
+
+    /* Hover par transparent white background.
+    */
+    background: rgba(255,255,255,0.2);
+
+
+    /* translateY(-50%):
+       Vertical centering preserve karta hai.
+
+       scale(1.1):
+       Button 110% size ka ho jata hai.
+
+       Matlab:
+       10% zoom.
+    */
+    transform: translateY(-50%) scale(1.1);
+  }
+
+
+  /* =========================================================
+     PREVIOUS BUTTON
+     ========================================================= */
+
+  .prev {
+
+    /* left: 30px;
+       Previous button left edge se 30px distance par.
+    */
+    left: 30px;
+  }
+
+
+  /* =========================================================
+     NEXT BUTTON
+     ========================================================= */
+
+  .next {
+
+    /* right: 30px;
+       Next button right edge se 30px distance par.
+    */
+    right: 30px;
+  }
+
+
+  /* =========================================================
+     DOT NAVIGATION CONTAINER
+     ========================================================= */
+
+  .dots {
+
+    /* Absolute positioning */
+    position: absolute;
+
+
+    /* Bottom se 35px upar */
+    bottom: 35px;
+
+
+    /* Parent ke horizontal center par */
+    left: 50%;
+
+
+    /* Apni width ka half left shift,
+       taaki exact center ho.
+    */
+    transform: translateX(-50%);
+
+
+    /* Slides ke upar visible */
+    z-index: 30;
+
+
+    /* display: flex;
+       Dots horizontal row me arrange honge.
+    */
+    display: flex;
+
+
+    /* gap: 10px;
+       Har dot ke beech 10px spacing.
+    */
+    gap: 10px;
+
+
+    /* align-items: center;
+       Flex row ke andar dots vertically center.
+    */
+    align-items: center;
+  }
+
+
+  /* =========================================================
+     INDIVIDUAL DOT
+     ========================================================= */
+
+  .dot {
+
+    /* Dot width = 10px */
+    width: 10px;
+
+
+    /* Dot height = 10px */
+    height: 10px;
+
+
+    /* White with 45% opacity */
+    background: rgba(255,255,255,0.45);
+
+
+    /* border-radius: 50%;
+       10x10 square ko perfect circle banata hai.
+    */
+    border-radius: 50%;
+
+
+    /* Clickable cursor */
+    cursor: pointer;
+
+
+    /* Smooth state transition */
+    transition: 0.3s;
+  }
+
+
+  /* =========================================================
+     ACTIVE DOT
+     ========================================================= */
+
+  .dot.active {
+
+    /* Active dot ki width 10px se 35px ho jati hai.
+       Isse pill shape indicator banta hai.
+    */
+    width: 35px;
+
+
+    /* border-radius: 10px;
+       Rounded rectangular/pill shape.
+    */
+    border-radius: 10px;
+
+
+    /* Active dot pure white.
+    */
+    background: white;
+  }
+
+
+  /* =========================================================
+     PROGRESS BAR CONTAINER
+     ========================================================= */
+
+  .progress-container {
+
+    /* Absolute position */
+    position: absolute;
+
+
+    /* Bottom edge par */
+    bottom: 0;
+
+
+    /* Left edge se start */
+    left: 0;
+
+
+    /* Full screen width */
+    width: 100%;
+
+
+    /* Progress track height */
+    height: 5px;
+
+
+    /* Semi-transparent white background track */
+    background: rgba(255,255,255,0.15);
+
+
+    /* High layer order */
+    z-index: 40;
+  }
+
+
+  /* =========================================================
+     ACTUAL PROGRESS BAR
+     ========================================================= */
+
+  .progress-bar {
+
+    /* Parent ki complete height,
+       yani 5px.
+    */
+    height: 100%;
+
+
+    /* Initially bar ki width zero.
+    */
+    width: 0;
+
+
+    /* Bar white color.
+    */
+    background: white;
+  }
+
+
+  /* =========================================================
+     PROGRESS BAR ANIMATION CLASS
+     =========================================================
+     Jab JavaScript "animate" class add kare:
+
+     class="progress-bar animate"
+
+     tab animation chalegi.
+     ========================================================= */
+
+  .progress-bar.animate {
+
+    /* animation:
+       progress = keyframe ka naam
+
+       5s = duration
+
+       linear = same speed throughout
+
+       forwards =
+       animation finish hone ke baad final state retain karega.
+    */
+    animation: progress 5s linear forwards;
+  }
+
+
+  /* =========================================================
+     PROGRESS ANIMATION KEYFRAMES
+     =========================================================
+     @keyframes animation ke start aur end states define karta hai.
+     ========================================================= */
+
+  @keyframes progress {
+
+    /* Animation start */
+    from {
+
+      /* Start me progress width 0%.
+      */
+      width: 0;
+    }
+
+
+    /* Animation end */
+    to {
+
+      /* End me complete width 100%.
+      */
+      width: 100%;
+    }
+  }
+
+
+  /* =========================================================
+     SLIDE COUNTER
+     ========================================================= */
+
+  .counter {
+
+    /* Absolute placement */
+    position: absolute;
+
+
+    /* Right edge se 40px distance */
+    right: 40px;
+
+
+    /* Bottom se 70px upar */
+    bottom: 70px;
+
+
+    /* Slides ke upar visible */
+    z-index: 30;
+
+
+    /* Counter text white */
+    color: white;
+
+
+    /* Text size */
+    font-size: 18px;
+
+
+    /* Characters ke beech spacing */
+    letter-spacing: 3px;
+  }
+
+
+  /* =========================================================
+     RESPONSIVE DESIGN
+     =========================================================
+     @media rule tab apply hota hai jab screen ki width
+     768px ya usse kam ho.
+
+     Isse mobile aur tablet layout improve hota hai.
+     ========================================================= */
+
+  @media (max-width: 768px) {
+
+
+    /* ---------------------------------------------------------
+       MOBILE BRAND POSITION
+       --------------------------------------------------------- */
+
+    .brand {
+
+      /* Desktop:
+         top: 35px;
+
+         Mobile:
+         top: 25px;
+
+         Matlab title mobile par thoda upar.
+      */
+      top: 25px;
+    }
+
+
+    /* ---------------------------------------------------------
+       MOBILE MAIN TITLE
+       --------------------------------------------------------- */
+
+    .brand h1 {
+
+      /* Desktop letter spacing = 5px
+         Mobile = 2px
+
+         Small screen par letters kam spread honge.
+      */
+      letter-spacing: 2px;
+    }
+
+
+    /* ---------------------------------------------------------
+       MOBILE SUBTITLE
+       --------------------------------------------------------- */
+
+    .brand h1 span {
+
+      /* Desktop = 12px
+         Mobile = 5px
+
+         Small screens ke liye spacing reduce.
+      */
+      letter-spacing: 5px;
+    }
+
+
+    /* ---------------------------------------------------------
+       MOBILE CAPTION
+       --------------------------------------------------------- */
+
+    .caption {
+
+      /* Left side 8% margin */
+      left: 8%;
+
+
+      /* right: 8%;
+         Caption ko right side se bhi 8% boundary deta hai.
+
+         Mobile me text screen ke bahar jaane se bachta hai.
+      */
+      right: 8%;
+
+
+      /* Caption bottom se 18% upar.
+      */
+      bottom: 18%;
+    }
+
+
+    /* ---------------------------------------------------------
+       MOBILE NAV BUTTON SIZE
+       --------------------------------------------------------- */
+
+    .nav-btn {
+
+      /* Desktop width = 60px
+         Mobile width = 45px
+      */
+      width: 45px;
+
+
+      /* Desktop height = 60px
+         Mobile height = 45px
+      */
+      height: 45px;
+
+
+      /* Desktop icon = 32px
+         Mobile icon = 22px
+      */
+      font-size: 22px;
+    }
+
+
+    /* ---------------------------------------------------------
+       MOBILE PREVIOUS BUTTON
+       --------------------------------------------------------- */
+
+    .prev {
+
+      /* Desktop = 30px
+         Mobile = 12px
+
+         Button screen edge ke closer aa jayega.
+      */
+      left: 12px;
+    }
+
+
+    /* ---------------------------------------------------------
+       MOBILE NEXT BUTTON
+       --------------------------------------------------------- */
+
+    .next {
+
+      /* Desktop = 30px
+         Mobile = 12px
+      */
+      right: 12px;
+    }
+
+
+    /* ---------------------------------------------------------
+       MOBILE SLIDE COUNTER
+       --------------------------------------------------------- */
+
+    .counter {
+
+      /* Right edge distance reduce.
+      */
+      right: 20px;
+
+
+      /* Counter mobile par bottom se 60px upar.
+      */
+      bottom: 60px;
+    }
+  }
+
+</style>
+
+
+</head>
+
+<body>
+
+<!--
+===========================================================
+MAIN SLIDER CONTAINER
+===========================================================
+
+<div class="slider">
+
+This div contains the complete image slider.
+
+Inside this container we have:
+
+1. Main heading / brand name
+2. 20 image slides
+3. Previous and Next buttons
+4. Slide counter
+5. Navigation dots
+6. Progress bar
+
+The class "slider" can be used in CSS to control:
+- width
+- height
+- position
+- background
+- overflow
+- animation
+===========================================================
+-->
+
+<div class="slider">
+
+
+  <!--
+  =========================================================
+  WEBSITE / SLIDER MAIN HEADING
+  =========================================================
+
+  The "brand" div contains the main title of the slider.
+
+  <h1> is the main heading.
+
+  <span> is used so that "LOGIC SYSTEM" can be styled
+  separately using CSS.
+
+  Example CSS:
+
+  .brand h1 {
+      color: white;
+  }
+
+  .brand span {
+      color: yellow;
+  }
+  =========================================================
+  -->
+
+  <div class="brand">
+
+    <h1>
+      PRASHANT SIR
+
+      <span>
+        LOGIC SYSTEM
+      </span>
+
+    </h1>
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  PHOTO / SLIDE 1
+  =========================================================
+
+  class="slide active"
+
+  "slide"
+  identifies this element as one slide.
+
+  "active"
+  means this slide will initially be visible.
+
+  Because this is the first slide, it is given
+  the active class.
+
+  JavaScript later removes and adds the
+  "active" class when changing photos.
+  =========================================================
+  -->
+
+  <div class="slide active">
+
+
+    <!--
+    <img> displays the photograph.
+
+    src="photo1.jpg"
+    tells the browser which image file to display.
+
+    alt="Photo 1"
+    provides alternative text if the image cannot load.
+    It is also useful for accessibility.
+    -->
+
+    <img src="photo1.jpg" alt="Photo 1">
+
+
+    <!--
+    Caption container.
+
+    This section displays information on top of,
+    below, or beside the image depending on CSS.
+    -->
+
+    <div class="caption">
+
+
+      <!--
+      Slide number.
+
+      This manually displays:
+
+      current slide / total slides
+      -->
+
+      <div class="number">
+        01 / 20
+      </div>
+
+
+      <!--
+      <h2> contains the title of this particular slide.
+      -->
+
+      <h2>
+        Welcome
+      </h2>
+
+
+      <!--
+      <p> contains descriptive text for the slide.
+      -->
+
+      <p>
+        Welcome to Prashant Sir Logic System.
+        A modern presentation of our memorable moments.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  PHOTO / SLIDE 2
+  =========================================================
+
+  Notice that this slide only has:
+
+  class="slide"
+
+  It does NOT contain class="active".
+
+  Therefore it should initially remain hidden
+  until JavaScript activates it.
+  =========================================================
+  -->
+
+  <div class="slide">
+
+    <img src="photo2.jpg" alt="Photo 2">
+
+    <div class="caption">
+
+      <div class="number">
+        02 / 20
+      </div>
+
+      <h2>
+        Learning
+      </h2>
+
+      <p>
+        Knowledge, logic and continuous learning create
+        the foundation for success.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  PHOTO / SLIDE 3
+  =========================================================
+  -->
+
+  <div class="slide">
+
+    <img src="photo3.jpg" alt="Photo 3">
+
+    <div class="caption">
+
+      <div class="number">
+        03 / 20
+      </div>
+
+      <h2>
+        Success
+      </h2>
+
+      <p>
+        Every achievement begins with dedication,
+        discipline and the right direction.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  PHOTO / SLIDE 4
+  =========================================================
+  -->
+
+  <div class="slide">
+
+    <img src="photo4.jpg" alt="Photo 4">
+
+    <div class="caption">
+
+      <div class="number">
+        04 / 20
+      </div>
+
+      <h2>
+        Inspiration
+      </h2>
+
+      <p>
+        Inspiring students to think differently
+        and achieve their goals.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  PHOTO / SLIDE 5
+  =========================================================
+  -->
+
+  <div class="slide">
+
+    <img src="photo5.jpg" alt="Photo 5">
+
+    <div class="caption">
+
+      <div class="number">
+        05 / 20
+      </div>
+
+      <h2>
+        Memories
+      </h2>
+
+      <p>
+        Beautiful moments become unforgettable memories.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  REMAINING SLIDES
+  =========================================================
+
+  Slides 6 to 20 use exactly the same structure:
+
+  <div class="slide">
+      <img>
+      <div class="caption">
+          <div class="number"></div>
+          <h2></h2>
+          <p></p>
+      </div>
+  </div>
+
+  JavaScript automatically collects ALL elements
+  having class="slide".
+
+  Therefore you do not need to manually tell
+  JavaScript that there are 20 slides.
+  =========================================================
+  -->
+
+
+  <!-- PHOTO 6 -->
+
+  <div class="slide">
+
+    <img src="photo6.jpg" alt="Photo 6">
+
+    <div class="caption">
+
+      <div class="number">
+        06 / 20
+      </div>
+
+      <h2>
+        Moments
+      </h2>
+
+      <p>
+        Special moments from our journey.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 7 -->
+
+  <div class="slide">
+
+    <img src="photo7.jpg" alt="Photo 7">
+
+    <div class="caption">
+
+      <div class="number">
+        07 / 20
+      </div>
+
+      <h2>
+        Experience
+      </h2>
+
+      <p>
+        Learning through experience and practice.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 8 -->
+
+  <div class="slide">
+
+    <img src="photo8.jpg" alt="Photo 8">
+
+    <div class="caption">
+
+      <div class="number">
+        08 / 20
+      </div>
+
+      <h2>
+        Knowledge
+      </h2>
+
+      <p>
+        Knowledge gives us the power to move forward.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 9 -->
+
+  <div class="slide">
+
+    <img src="photo9.jpg" alt="Photo 9">
+
+    <div class="caption">
+
+      <div class="number">
+        09 / 20
+      </div>
+
+      <h2>
+        Students
+      </h2>
+
+      <p>
+        Building confidence and creating future leaders.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 10 -->
+
+  <div class="slide">
+
+    <img src="photo10.jpg" alt="Photo 10">
+
+    <div class="caption">
+
+      <div class="number">
+        10 / 20
+      </div>
+
+      <h2>
+        Logic
+      </h2>
+
+      <p>
+        Developing logical thinking and problem-solving skills.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 11 -->
+
+  <div class="slide">
+
+    <img src="photo11.jpg" alt="Photo 11">
+
+    <div class="caption">
+
+      <div class="number">
+        11 / 20
+      </div>
+
+      <h2>
+        Growth
+      </h2>
+
+      <p>
+        Every day is another opportunity to grow.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 12 -->
+
+  <div class="slide">
+
+    <img src="photo12.jpg" alt="Photo 12">
+
+    <div class="caption">
+
+      <div class="number">
+        12 / 20
+      </div>
+
+      <h2>
+        Teamwork
+      </h2>
+
+      <p>
+        Together we achieve greater results.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 13 -->
+
+  <div class="slide">
+
+    <img src="photo13.jpg" alt="Photo 13">
+
+    <div class="caption">
+
+      <div class="number">
+        13 / 20
+      </div>
+
+      <h2>
+        Ideas
+      </h2>
+
+      <p>
+        Great ideas create great possibilities.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 14 -->
+
+  <div class="slide">
+
+    <img src="photo14.jpg" alt="Photo 14">
+
+    <div class="caption">
+
+      <div class="number">
+        14 / 20
+      </div>
+
+      <h2>
+        Innovation
+      </h2>
+
+      <p>
+        Thinking beyond traditional boundaries.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 15 -->
+
+  <div class="slide">
+
+    <img src="photo15.jpg" alt="Photo 15">
+
+    <div class="caption">
+
+      <div class="number">
+        15 / 20
+      </div>
+
+      <h2>
+        Achievement
+      </h2>
+
+      <p>
+        Celebrating hard work and achievement.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 16 -->
+
+  <div class="slide">
+
+    <img src="photo16.jpg" alt="Photo 16">
+
+    <div class="caption">
+
+      <div class="number">
+        16 / 20
+      </div>
+
+      <h2>
+        Vision
+      </h2>
+
+      <p>
+        A clear vision creates a successful future.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 17 -->
+
+  <div class="slide">
+
+    <img src="photo17.jpg" alt="Photo 17">
+
+    <div class="caption">
+
+      <div class="number">
+        17 / 20
+      </div>
+
+      <h2>
+        Excellence
+      </h2>
+
+      <p>
+        Striving for excellence in everything we do.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 18 -->
+
+  <div class="slide">
+
+    <img src="photo18.jpg" alt="Photo 18">
+
+    <div class="caption">
+
+      <div class="number">
+        18 / 20
+      </div>
+
+      <h2>
+        Journey
+      </h2>
+
+      <p>
+        Every journey teaches us something valuable.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 19 -->
+
+  <div class="slide">
+
+    <img src="photo19.jpg" alt="Photo 19">
+
+    <div class="caption">
+
+      <div class="number">
+        19 / 20
+      </div>
+
+      <h2>
+        Future
+      </h2>
+
+      <p>
+        Preparing today for a brighter tomorrow.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PHOTO 20 -->
+
+  <div class="slide">
+
+    <img src="photo20.jpg" alt="Photo 20">
+
+    <div class="caption">
+
+      <div class="number">
+        20 / 20
+      </div>
+
+      <h2>
+        Thank You
+      </h2>
+
+      <p>
+        Thank you for being part of
+        Prashant Sir Logic System.
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  PREVIOUS BUTTON
+  =========================================================
+
+  <button> creates a clickable button.
+
+  class="nav-btn prev"
+
+  nav-btn
+  = common styling for navigation buttons.
+
+  prev
+  = special styling/position for previous button.
+
+  onclick="previousSlide()"
+
+  tells JavaScript to run the function:
+  previousSlide()
+
+  whenever the button is clicked.
+
+  &#10094;
+  produces the left arrow symbol:
+  ❮
+  =========================================================
+  -->
+
+  <button
+    class="nav-btn prev"
+    onclick="previousSlide()">
+
+    &#10094;
+
+  </button>
+
+
+
+  <!--
+  =========================================================
+  NEXT BUTTON
+  =========================================================
+
+  onclick="nextSlide()"
+
+  runs nextSlide() when clicked.
+
+  &#10095;
+  produces:
+  ❯
+  =========================================================
+  -->
+
+  <button
+    class="nav-btn next"
+    onclick="nextSlide()">
+
+    &#10095;
+
+  </button>
+
+
+
+  <!--
+  =========================================================
+  SLIDE COUNTER
+  =========================================================
+
+  Initially displays:
+
+  01 / 20
+
+  id="counter"
+
+  gives JavaScript access to this element.
+
+  JavaScript updates this value whenever
+  another slide becomes active.
+
+  Example:
+
+  Slide 8:
+  08 / 20
+  =========================================================
+  -->
+
+  <div
+    class="counter"
+    id="counter">
+
+    01 / 20
+
+  </div>
+
+
+
+  <!--
+  =========================================================
+  NAVIGATION DOTS
+  =========================================================
+
+  This div starts empty.
+
+  JavaScript dynamically creates one dot for every slide.
+
+  Because there are 20 slides,
+  JavaScript creates 20 dots.
+
+  Clicking a dot directly opens that slide.
+  =========================================================
+  -->
+
+  <div
+    class="dots"
+    id="dots">
+  </div>
+
+
+
+  <!--
+  =========================================================
+  PROGRESS BAR
+  =========================================================
+
+  progress-container
+  = outer background/track.
+
+  progress-bar
+  = inner moving bar.
+
+  JavaScript adds the CSS class "animate"
+  to progressBar.
+
+  CSS can animate the width from:
+
+  0% → 100%
+
+  during the 5-second slide duration.
+  =========================================================
+  -->
+
+  <div class="progress-container">
+
+    <div
+      class="progress-bar"
+      id="progressBar">
+    </div>
+
+  </div>
+
+
+</div>
+
+
+
+<!--
+===========================================================
+JAVASCRIPT SECTION
+===========================================================
+
+JavaScript controls:
+
+- slide changing
+- automatic slideshow
+- previous/next buttons
+- navigation dots
+- counter
+- progress animation
+- keyboard arrow keys
+===========================================================
+-->
+
+<script>
+
+
+  /*
+  =========================================================
+  SELECT ALL SLIDES
+  =========================================================
+
+  document.querySelectorAll(".slide")
+
+  Searches the HTML document and finds every element
+  containing class="slide".
+
+  It returns a NodeList.
+
+  Example:
+
+  slides[0] = first slide
+  slides[1] = second slide
+  slides[19] = twentieth slide
+  =========================================================
+  */
+
+  const slides =
+    document.querySelectorAll(".slide");
+
+
+
+  /*
+  =========================================================
+  GET DOTS CONTAINER
+  =========================================================
+
+  document.getElementById("dots")
+
+  finds:
+
+  <div id="dots"></div>
+
+  JavaScript will later insert navigation dots inside it.
+  =========================================================
+  */
+
+  const dotsContainer =
+    document.getElementById("dots");
+
+
+
+  /*
+  =========================================================
+  GET COUNTER
+  =========================================================
+
+  Finds:
+
+  <div id="counter">
+
+  JavaScript will update its text.
+
+  Example:
+
+  01 / 20
+  02 / 20
+  03 / 20
+  =========================================================
+  */
+
+  const counter =
+    document.getElementById("counter");
+
+
+
+  /*
+  =========================================================
+  GET PROGRESS BAR
+  =========================================================
+
+  Finds:
+
+  <div id="progressBar">
+
+  JavaScript uses it to restart
+  the progress animation.
+  =========================================================
+  */
+
+  const progressBar =
+    document.getElementById("progressBar");
+
+
+
+  /*
+  =========================================================
+  CURRENT SLIDE VARIABLE
+  =========================================================
+
+  Arrays and NodeLists use zero-based indexing.
+
+  Therefore:
+
+  Slide 1 = index 0
+  Slide 2 = index 1
+  Slide 3 = index 2
+
+  currentSlide = 0
+
+  means slide number 1 is currently active.
+  =========================================================
+  */
+
+  let currentSlide = 0;
+
+
+
+  /*
+  =========================================================
+  AUTO SLIDE TIMER VARIABLE
+  =========================================================
+
+  This variable will store the timer returned
+  by setInterval().
+
+  It allows us to stop the old timer later using:
+
+  clearInterval(autoSlide)
+  =========================================================
+  */
+
+  let autoSlide;
+
+
+
+  /*
+  =========================================================
+  CREATE NAVIGATION DOTS
+  =========================================================
+
+  slides.forEach()
+
+  loops through every slide.
+
+  For every slide, JavaScript creates
+  one navigation dot.
+
+  If we have 20 slides,
+  this loop executes 20 times.
+  =========================================================
+  */
+
+  slides.forEach((slide, index) => {
+
+
+    /*
+    Create a new <div> element.
+
+    Initially it exists only in JavaScript memory.
+    */
+
+    const dot =
+      document.createElement("div");
+
+
+
+    /*
+    Add CSS class:
+
+    class="dot"
+
+    CSS can use this class to design the dots.
+    */
+
+    dot.classList.add("dot");
+
+
+
+    /*
+    index === 0 means:
+
+    Is this the first dot?
+
+    If yes, add class="active".
+
+    Therefore the first navigation dot
+    appears selected when the page loads.
+    */
+
+    if(index === 0) {
+
+      dot.classList.add("active");
+
+    }
+
+
+
+    /*
+    =======================================================
+    DOT CLICK EVENT
+    =======================================================
+
+    addEventListener("click", ...)
+
+    means:
+
+    run this function whenever the dot is clicked.
+
+    showSlide(index)
+
+    displays the corresponding slide.
+
+    Example:
+
+    Click dot 5
+
+    index = 4
+
+    showSlide(4)
+
+    displays slide number 5.
+    */
+
+    dot.addEventListener("click", () => {
+
+      showSlide(index);
+
+
+
+      /*
+      Restart automatic slideshow timer.
+
+      This prevents the automatic change from happening
+      immediately after the user manually chooses a slide.
+      */
+
+      restartAutoSlide();
+
+    });
+
+
+
+    /*
+    Add the newly created dot inside:
+
+    <div id="dots">
+
+    */
+
+    dotsContainer.appendChild(dot);
+
+  });
+
+
+
+  /*
+  =========================================================
+  SELECT ALL GENERATED DOTS
+  =========================================================
+
+  The dots have now been created.
+
+  document.querySelectorAll(".dot")
+
+  gets all dot elements.
+
+  They are stored inside the constant "dots".
+  =========================================================
+  */
+
+  const dots =
+    document.querySelectorAll(".dot");
+
+
+
+  /*
+  =========================================================
+  SHOW SLIDE FUNCTION
+  =========================================================
+
+  newIndex receives the index of the slide
+  we want to display.
+
+  Example:
+
+  showSlide(5)
+
+  means display slide index 5,
+  which is slide number 6.
+  =========================================================
+  */
+
+  function showSlide(newIndex) {
+
+
+
+    /*
+    If user requests the slide that is already visible,
+    there is no need to run animation again.
+
+    Therefore exit the function immediately.
+    */
+
+    if(newIndex === currentSlide) {
+
+      return;
+
+    }
+
+
+
+    /*
+    Store the currently visible slide.
+
+    Example:
+
+    If currentSlide = 2
+
+    oldSlide = slides[2]
+    */
+
+    const oldSlide =
+      slides[currentSlide];
+
+
+
+    /*
+    =======================================================
+    REMOVE ACTIVE CLASS FROM OLD SLIDE
+    =======================================================
+
+    active class usually keeps the current image visible.
+
+    Removing it starts hiding the old slide.
+    */
+
+    oldSlide.classList.remove("active");
+
+
+
+    /*
+    Add "exit" class.
+
+    CSS can use this class to animate
+    the old image moving toward the right.
+
+    Example CSS concept:
+
+    .slide.exit {
+        transform: translateX(100%);
+    }
+    */
+
+    oldSlide.classList.add("exit");
+
+
+
+    /*
+    =======================================================
+    REMOVE EXIT CLASS AFTER 1.2 SECONDS
+    =======================================================
+
+    setTimeout()
+
+    runs code once after a specified delay.
+
+    1200 milliseconds = 1.2 seconds.
+
+    After the exit animation finishes,
+    remove class="exit".
+    */
+
+    setTimeout(() => {
+
+      oldSlide.classList.remove("exit");
+
+    }, 1200);
+
+
+
+    /*
+    =======================================================
+    UPDATE CURRENT SLIDE
+    =======================================================
+
+    currentSlide now becomes the new slide index.
+    */
+
+    currentSlide = newIndex;
+
+
+
+    /*
+    =======================================================
+    SHOW NEW SLIDE
+    =======================================================
+
+    Add class="active" to the new slide.
+
+    CSS should then animate it into view.
+    */
+
+    slides[currentSlide]
+      .classList.add("active");
+
+
+
+    /*
+    =======================================================
+    REMOVE ACTIVE STATE FROM ALL DOTS
+    =======================================================
+
+    Loop through each dot
+    and remove its active class.
+    */
+
+    dots.forEach(dot => {
+
+      dot.classList.remove("active");
+
+    });
+
+
+
+    /*
+    Add active class only to the dot
+    corresponding to the current slide.
+    */
+
+    dots[currentSlide]
+      .classList.add("active");
+
+
+
+    /*
+    =======================================================
+    UPDATE SLIDE COUNTER
+    =======================================================
+
+    currentSlide uses zero-based indexing.
+
+    Therefore:
+
+    currentSlide = 0
+    means slide number 1.
+
+    So we use:
+
+    currentSlide + 1
+    */
+
+    counter.innerHTML =
+
+      String(currentSlide + 1)
+
+      /*
+      padStart(2, "0")
+
+      guarantees two digits.
+
+      Examples:
+
+      1  becomes 01
+      2  becomes 02
+      9  becomes 09
+      10 remains 10
+      */
+
+      .padStart(2, "0")
+
+      +
+
+      " / "
+
+      +
+
+      /*
+      slides.length gives the total number of slides.
+
+      If there are 20 slides:
+
+      slides.length = 20
+      */
+
+      String(slides.length)
+
+      .padStart(2, "0");
+
+
+
+    /*
+    Restart the progress bar animation
+    whenever a new slide is displayed.
+    */
+
+    startProgress();
+
+  }
+
+
+
+  /*
+  =========================================================
+  NEXT SLIDE FUNCTION
+  =========================================================
+
+  This function moves forward by one slide.
+  =========================================================
+  */
+
+  function nextSlide() {
+
+
+
+    /*
+    currentSlide + 1
+
+    moves to the next slide.
+
+    % slides.length
+
+    allows the slider to loop.
+
+    Example:
+
+    Assume there are 20 slides.
+
+    Current slide index = 19
+    (slide number 20)
+
+    19 + 1 = 20
+
+    20 % 20 = 0
+
+    Therefore it returns to slide 1.
+    */
+
+    let next =
+      (currentSlide + 1) % slides.length;
+
+
+
+    /*
+    Display calculated next slide.
+    */
+
+    showSlide(next);
+
+  }
+
+
+
+  /*
+  =========================================================
+  PREVIOUS SLIDE FUNCTION
+  =========================================================
+
+  Moves backward by one slide.
+  =========================================================
+  */
+
+  function previousSlide() {
+
+
+
+    /*
+    We subtract 1 from currentSlide.
+
+    Adding slides.length prevents
+    a negative number.
+
+    Example:
+
+    currentSlide = 0
+
+    0 - 1 + 20 = 19
+
+    19 % 20 = 19
+
+    Therefore pressing Previous on slide 1
+    displays slide 20.
+    */
+
+    let previous =
+
+      (currentSlide - 1 + slides.length)
+
+      % slides.length;
+
+
+
+    showSlide(previous);
+
+  }
+
+
+
+  /*
+  =========================================================
+  PROGRESS BAR FUNCTION
+  =========================================================
+
+  Restarts the progress animation.
+  =========================================================
+  */
+
+  function startProgress() {
+
+
+
+    /*
+    First remove the CSS animation class.
+    */
+
+    progressBar.classList.remove("animate");
+
+
+
+    /*
+    =======================================================
+    FORCE BROWSER REFLOW
+    =======================================================
+
+    This line forces the browser to process
+    the removal of the animation class.
+
+    Without this line, adding the class immediately
+    afterward may not restart the CSS animation.
+
+    "void" means we don't care about the returned value.
+    */
+
+    void progressBar.offsetWidth;
+
+
+
+    /*
+    Add animation class again.
+
+    CSS animation now starts from the beginning.
+    */
+
+    progressBar.classList.add("animate");
+
+  }
+
+
+
+  /*
+  =========================================================
+  START AUTOMATIC SLIDESHOW
+  =========================================================
+
+  setInterval() repeatedly executes a function
+  after a specified amount of time.
+  =========================================================
+  */
+
+  function startAutoSlide() {
+
+
+
+    /*
+    Save timer ID inside autoSlide.
+
+    Every 5000 milliseconds:
+
+    nextSlide()
+
+    is executed.
+
+    5000 ms = 5 seconds.
+    */
+
+    autoSlide = setInterval(() => {
+
+      nextSlide();
+
+    }, 5000);
+
+  }
+
+
+
+  /*
+  =========================================================
+  RESTART AUTOMATIC SLIDESHOW
+  =========================================================
+
+  Used after manual interaction.
+
+  Example:
+
+  - User clicks next
+  - User clicks a dot
+  - User presses keyboard arrow
+
+  We stop the existing timer and start a fresh one.
+  =========================================================
+  */
+
+  function restartAutoSlide() {
+
+
+
+    /*
+    Stop the currently running interval.
+    */
+
+    clearInterval(autoSlide);
+
+
+
+    /*
+    Start a new 5-second interval.
+    */
+
+    startAutoSlide();
+
+  }
+
+
+
+  /*
+  =========================================================
+  KEYBOARD CONTROL
+  =========================================================
+
+  Listen for keyboard key presses on the page.
+
+  "keydown" happens when a keyboard key is pressed.
+  =========================================================
+  */
+
+  document.addEventListener(
+    "keydown",
+    function(event) {
+
+
+
+      /*
+      If user presses RIGHT ARROW:
+
+      Move to next slide.
+      */
+
+      if(event.key === "ArrowRight") {
+
+        nextSlide();
+
+
+
+        /*
+        Restart automatic timer because
+        the user manually changed the slide.
+        */
+
+        restartAutoSlide();
+
+      }
+
+
+
+      /*
+      If user presses LEFT ARROW:
+
+      Move to previous slide.
+      */
+
+      if(event.key === "ArrowLeft") {
+
+        previousSlide();
+
+        restartAutoSlide();
+
+      }
+
+    }
+
+  );
+
+
+
+  /*
+  =========================================================
+  INITIALIZE PROGRESS BAR
+  =========================================================
+
+  Start progress animation immediately
+  when the page loads.
+  */
+
+  startProgress();
+
+
+
+  /*
+  =========================================================
+  INITIALIZE AUTOMATIC SLIDESHOW
+  =========================================================
+
+  Starts automatic slide changes.
+
+  Every 5 seconds:
+
+  nextSlide()
+
+  will run.
+  */
+
+  startAutoSlide();
+
+
+</script>
+
+
+<!--
+End of visible HTML document content.
+-->
+
+</body>
+
+</html>
